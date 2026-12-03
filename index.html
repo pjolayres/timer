@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Timer</title>
+  <meta name="description" content="A minimal interval timer that cycles through your timers.">
+  <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Timer">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="seq" id="seq"></div>
+      <button class="ic" id="edit" aria-label="Edit timers">
+        <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.42l-2.33-2.33a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+      </button>
+    </header>
+
+    <button class="face" id="face" aria-label="Start or pause">
+      <div class="t" id="t">0:45</div>
+      <div class="bar"><i id="fill"></i></div>
+      <div class="st" id="st">Tap to start</div>
+    </button>
+
+    <div class="ctl">
+      <button class="b" id="reset" aria-label="Reset">
+        <svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>
+      </button>
+      <button class="b go" id="go" aria-label="Start"></button>
+      <button class="b" id="skip" aria-label="Next timer">
+        <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg>
+      </button>
+    </div>
+  </main>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="pan" role="dialog" aria-modal="true" aria-labelledby="eh">
+      <h2 id="eh">Timers</h2>
+      <div id="list"></div>
+      <label class="tog"><input type="checkbox" id="auto"> Start the next timer automatically</label>
+      <div class="acts">
+        <button class="btn" id="add">Add timer</button>
+        <button class="btn pri" id="done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
